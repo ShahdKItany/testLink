@@ -3,7 +3,7 @@
 Files included:
 - package.json
 - server.js
-- public/index.html
+- index.html
 - public/dashboard.html
 - public/style.css
 
