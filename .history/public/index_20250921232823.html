@@ -1,0 +1,70 @@
+
+
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تسجيل الدخول</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="card">
+      <h1 class="title">تسجيل الدخول</h1>
+      <p class="lead">ادخل الإيميل وكلمة المرور للدخول</p>
+
+      <form id="loginForm" autocomplete="off">
+        <label class="field">
+          <span>الإيميل</span>
+          <input id="email" name="email" type="email" placeholder="gmail.com@" required />
+        </label>
+
+        <label class="field">
+          <span>كلمة المرور</span>
+          <input id="password" name="password" type="password" placeholder="••••••••" required />
+        </label>
+
+        <button class="btn" type="submit">دخول</button>
+
+        <p id="msg" class="msg"></p>
+      </form>
+
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const msg = document.getElementById('msg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = '';
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          window.location.href = data.message  ||'نعتذر، الموقع حالياً تحت الصيانة لإجراء بعض التحسينات. يمكنك العودة لاحقاً أو تجربة إعادة التحميل بعد قليل.' ;
+        } else {
+          msg.textContent = data.message || 'فشل الدخول';
+          msg.classList.add('error');
+        }
+      } catch (err) {
+        msg.textContent = 'خطأ في الاتصال بالسيرفر';
+        msg.classList.add('error');
+      }
+    });
+  </script>
+</body>
+</html>
